@@ -25,6 +25,18 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Locate or Extract Project Files
+        run: |
+          if [ -f "ShreeServices.zip" ] && [ ! -f "settings.gradle.kts" ]; then
+            echo "Found ShreeServices.zip — extracting..."
+            unzip -o ShreeServices.zip
+          fi
+          if [ -f "ShreeServices/settings.gradle.kts" ] && [ ! -f "settings.gradle.kts" ]; then
+            echo "Project is inside ShreeServices/ subfolder — moving to root..."
+            mv ShreeServices/* .
+          fi
+          ls -la
+
       - name: Ensure Gradle Wrapper Exists
         run: |
           if [ ! -f ./gradlew ]; then
